@@ -76,7 +76,7 @@ export default function LegalTableToolbar({
     >
       <TextField
         fullWidth
-        value={filters.search}
+        value={filters.search || ""}
         onChange={handleSearch}
         placeholder="Нэр, дугаар, гарын үсгээр хайх..."
         InputProps={{

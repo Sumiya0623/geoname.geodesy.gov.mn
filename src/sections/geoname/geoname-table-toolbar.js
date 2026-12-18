@@ -43,7 +43,7 @@ export default function GeonameTableToolbar({
     >
       <TextField
         fullWidth
-        value={filters.name}
+        value={filters.name || ""}
         onChange={handleSearch}
         placeholder="Нэрээр хайх..."
         InputProps={{
@@ -56,7 +56,7 @@ export default function GeonameTableToolbar({
       />
 
       <TextField
-        value={filters.number}
+        value={filters.number || ""}
         onChange={handleNumber}
         placeholder="Дугаараар хайх..."
         sx={{ width: { xs: 1, md: 220 }, flexShrink: 0 }}

@@ -111,7 +111,7 @@ export default function SystemTabsView({ iconOptions }) {
     <Container maxWidth="xxl">
       {allowedTabs.length > 0 ? (
         <>
-          <Card sx={{ px: 2, mb: 2 }}>
+          <Card sx={{ px: { xs: 0.5, sm: 2 }, mb: 2 }}>
             <Tabs
               value={currentTab}
               onChange={handleChangeTab}

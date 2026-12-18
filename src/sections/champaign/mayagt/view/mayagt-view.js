@@ -401,7 +401,7 @@ export default function MayagtView({
           onChange={(e, v) => setTab(v)}
           variant="scrollable"
           scrollButtons="auto"
-          sx={{ px: 2, borderBottom: 1, borderColor: "divider" }}
+          sx={{ px: { xs: 0.5, sm: 2 }, borderBottom: 1, borderColor: "divider" }}
         >
           {TABS.map((t) => (
             <Tab

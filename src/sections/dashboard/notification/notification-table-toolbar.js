@@ -54,13 +54,16 @@ export default function NotificationTableToolbar({ filters, onFilters, onReset, 
           </MenuItem>
         ))}
       </TextField>
-      <Tooltip title="Шүүлт цэвэрлэх">
-        <IconButton onClick={onReset}>
-          <Badge color="error" variant="dot" invisible={!canReset}>
-            <Iconify icon="solar:restart-bold" />
-          </Badge>
-        </IconButton>
-      </Tooltip>
+      {/* Товчнууд нэг мөрөнд -- утсан дээр бүтэн өргөнөөр сунахгүй */}
+      <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-end">
+        <Tooltip title="Шүүлт цэвэрлэх">
+          <IconButton onClick={onReset}>
+            <Badge color="error" variant="dot" invisible={!canReset}>
+              <Iconify icon="solar:restart-bold" />
+            </Badge>
+          </IconButton>
+        </Tooltip>
+      </Stack>
     </Stack>
   );
 }

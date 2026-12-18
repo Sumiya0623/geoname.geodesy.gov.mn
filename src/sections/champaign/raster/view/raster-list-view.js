@@ -39,12 +39,12 @@ const defaultFilters = { search: "", aimag: null, sum: null, year: "" };
 
 const TABLE_HEAD = [
   { id: "", label: "Nº", width: 48 },
-  { id: "year", label: "Он", width: 70 },
+  { id: "created_date", label: "Он", width: 70 },
   { id: "title", label: "Зургийн нэр" },
   { id: "name_count", label: "Нэрийн тоо", align: "center" },
   { id: "is_border", label: "Хилийн цэс", align: "center" },
   { id: "scale", label: "Масштаб", width: 110 },
-  { id: "user_name", label: "Хэвлэсэн", width: 150 },
+  { id: "user", label: "Хэвлэсэн", width: 150 },
   { id: "", label: "PDF", width: 90, align: "center" },
   { id: "", width: 48 },
 ];

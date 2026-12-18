@@ -36,7 +36,7 @@ export default function WorkspaceViewsToolbar({
     >
       <TextField
         fullWidth
-        value={filters.search}
+        value={filters.search || ""}
         onChange={handleField("search")}
         placeholder="Нэрээр хайх..."
         InputProps={{

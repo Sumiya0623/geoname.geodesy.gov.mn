@@ -1,12 +1,12 @@
-import PropTypes from "prop-types";
+import PropTypes from 'prop-types';
 
-import Box from "@mui/material/Box";
+import Box from '@mui/material/Box';
 
-import { useResponsive } from "src/hooks/use-responsive";
+import { useResponsive } from 'src/hooks/use-responsive';
 
-import { useSettingsContext } from "src/components/settings";
+import { useSettingsContext } from 'src/components/settings';
 
-import { NAV, HEADER } from "../config-layout";
+import { NAV, HEADER } from '../config-layout';
 
 // ----------------------------------------------------------------------
 
@@ -15,11 +15,11 @@ const SPACING = 8;
 export default function Main({ children, sx, ...other }) {
   const settings = useSettingsContext();
 
-  const lgUp = useResponsive("up", "lg");
+  const lgUp = useResponsive('up', 'lg');
 
-  const isNavHorizontal = settings.themeLayout === "horizontal";
+  const isNavHorizontal = settings.themeLayout === 'horizontal';
 
-  const isNavMini = settings.themeLayout === "mini";
+  const isNavMini = settings.themeLayout === 'mini';
 
   if (isNavHorizontal) {
     return (
@@ -27,8 +27,8 @@ export default function Main({ children, sx, ...other }) {
         component="main"
         sx={{
           minHeight: 1,
-          display: "flex",
-          flexDirection: "column",
+          display: 'flex',
+          flexDirection: 'column',
           pt: `${HEADER.H_MOBILE + 24}px`,
           pb: 10,
           ...(lgUp && {
@@ -48,12 +48,22 @@ export default function Main({ children, sx, ...other }) {
       sx={{
         flexGrow: 1,
         minHeight: 1,
-        display: "flex",
-        flexDirection: "column",
-        py: `${HEADER.H_MOBILE + SPACING}px`,
+        display: 'flex',
+        flexDirection: 'column',
+        // Дээд тал нь яг header-ийн өндөр — түүнээс илүү зай авбал
+        // хуудасны эхний элемент (таб, гарчиг) доош тасарч харагдана.
+        pt: `${HEADER.H_MOBILE}px`,
+        pb: `${HEADER.H_MOBILE + SPACING}px`,
+        // Хуудасны Container бүтэн өргөнөөр; desktop дээр хажуугийн зай зөвхөн
+        // энд (px: 2) -- Container-ийн gutter-тэй давхардахгүй.
+        '& .MuiContainer-root': {
+          maxWidth: 'none',
+          ...(lgUp && { px: 0 }),
+        },
         ...(lgUp && {
           px: 2,
-          py: `${HEADER.H_DESKTOP + SPACING}px`,
+          pt: `${HEADER.H_DESKTOP}px`,
+          pb: `${HEADER.H_DESKTOP + SPACING}px`,
           width: `calc(100% - ${NAV.W_VERTICAL}px)`,
           ...(isNavMini && {
             width: `calc(100% - ${NAV.W_MINI}px)`,

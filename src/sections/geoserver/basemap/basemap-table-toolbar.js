@@ -35,7 +35,7 @@ export default function BaseMapTableToolbar({
       <TextField
         fullWidth
         placeholder="Нэр, түлхүүрээр..."
-        value={filters.search}
+        value={filters.search || ""}
         onChange={handleFilterField("search")}
         InputProps={{
           startAdornment: (
@@ -50,7 +50,7 @@ export default function BaseMapTableToolbar({
         select
         fullWidth
         label="Төрөл"
-        value={filters.layer_type}
+        value={filters.layer_type || ""}
         onChange={handleFilterField("layer_type")}
         sx={{ maxWidth: { md: 220 } }}
       >
@@ -59,15 +59,17 @@ export default function BaseMapTableToolbar({
         <MenuItem value="overlay">Нэмэлт</MenuItem>
       </TextField>
 
-      <Tooltip title="Шүүлт цэвэрлэх">
-        <IconButton onClick={onReset}>
-          <Badge color="error" variant="dot" invisible={!canReset}>
-            <Iconify icon="solar:restart-bold" />
-          </Badge>
-        </IconButton>
-      </Tooltip>
-
-      {action}
+      {/* Товчнууд нэг мөрөнд -- утсан дээр бүтэн өргөнөөр сунахгүй */}
+      <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-end">
+        <Tooltip title="Шүүлт цэвэрлэх">
+          <IconButton onClick={onReset}>
+            <Badge color="error" variant="dot" invisible={!canReset}>
+              <Iconify icon="solar:restart-bold" />
+            </Badge>
+          </IconButton>
+        </Tooltip>
+        {action}
+      </Stack>
     </Stack>
   );
 }

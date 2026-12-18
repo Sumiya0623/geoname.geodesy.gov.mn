@@ -93,6 +93,7 @@ export function defaultProps(theme) {
     MuiToggleButtonGroup: { defaultProps: { size: 'small' } },
     MuiSwitch: { defaultProps: { size: 'small' } },
     MuiTable: { defaultProps: { size: 'small' } },
+    MuiMenuItem: { defaultProps: { dense: true } },
     MuiAppBar: {
       defaultProps: {
         color: 'transparent',

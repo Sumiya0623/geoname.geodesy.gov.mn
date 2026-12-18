@@ -89,7 +89,7 @@ export default function RequestTableToolbar({
       <TextField
         fullWidth
         placeholder="Хэрэглэгчийн нэрээр..."
-        value={filters.user__first_name}
+        value={filters.user__first_name || ""}
         onChange={handleFilterUserName}
         InputProps={{
           startAdornment: (
@@ -103,7 +103,7 @@ export default function RequestTableToolbar({
       <TextField
         fullWidth
         placeholder="URL хаягаар..."
-        value={filters.url}
+        value={filters.url || ""}
         onChange={handleFilterUrl}
         InputProps={{
           startAdornment: (
@@ -117,7 +117,7 @@ export default function RequestTableToolbar({
       <FormControl sx={{ minWidth: 120 }}>
         <InputLabel>Үйлдэл</InputLabel>
         <Select
-          value={filters.method}
+          value={filters.method || ""}
           onChange={handleFilterMethod}
           label="Үйлдэл"
           disabled={loading}
@@ -133,7 +133,7 @@ export default function RequestTableToolbar({
       <FormControl sx={{ minWidth: 140 }}>
         <InputLabel>Статус</InputLabel>
         <Select
-          value={filters.status_code}
+          value={filters.status_code || ""}
           onChange={handleFilterStatus}
           label="Статус"
           disabled={loading}
@@ -146,15 +146,18 @@ export default function RequestTableToolbar({
         </Select>
       </FormControl>
 
-      <Tooltip title="Шүүлт цэвэрлэх">
-        <span>
-          <IconButton onClick={onReset} disabled={loading}>
-            <Badge color="error" variant="dot" invisible={!canReset}>
-              <Iconify icon="solar:restart-bold" />
-            </Badge>
-          </IconButton>
-        </span>
-      </Tooltip>
+      {/* Товчнууд нэг мөрөнд -- утсан дээр бүтэн өргөнөөр сунахгүй */}
+      <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-end">
+        <Tooltip title="Шүүлт цэвэрлэх">
+          <span>
+            <IconButton onClick={onReset} disabled={loading}>
+              <Badge color="error" variant="dot" invisible={!canReset}>
+                <Iconify icon="solar:restart-bold" />
+              </Badge>
+            </IconButton>
+          </span>
+        </Tooltip>
+      </Stack>
     </Stack>
   );
 }

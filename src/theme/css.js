@@ -32,7 +32,7 @@ export const paper = ({ theme, bgcolor, dropdown }) => ({
 // ----------------------------------------------------------------------
 
 export const menuItem = (theme) => ({
-  ...theme.typography.body2,
+  ...theme.typography.subtitle2,
   padding: theme.spacing(0.75, 1),
   borderRadius: theme.shape.borderRadius * 0.75,
   '&:not(:last-of-type)': {
@@ -58,6 +58,22 @@ export const menuItem = (theme) => ({
   },
   [`&+.${dividerClasses.root}`]: {
     margin: theme.spacing(0.5, 0),
+  },
+  transition: theme.transitions.create('all'),
+  // ADDITIONAL CSS
+  '& .icon': {
+    transition: theme.transitions.create('transform'),
+  },
+  '& .text': {
+    transition: theme.transitions.create('transform'),
+  },
+  '&:hover': {
+    '& .icon': {
+      transform: 'scale(1.1)',
+    },
+    '& .text': {
+      transform: 'translateX(4px)',
+    },
   },
 });
 

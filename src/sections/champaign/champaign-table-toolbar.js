@@ -62,7 +62,7 @@ export default function ChampaignTableToolbar({
       <TextField
         fullWidth
         placeholder="Нэрээр"
-        value={filters.name}
+        value={filters.name || ""}
         onChange={handleFilterField("name")}
         InputProps={{
           startAdornment: (

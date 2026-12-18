@@ -39,7 +39,7 @@ export default function RasterTableToolbar({
     >
       <TextField
         fullWidth
-        value={filters.search}
+        value={filters.search || ""}
         onChange={(e) => onFilters("search", e.target.value)}
         placeholder="Зургийн нэрээр..."
         InputProps={{

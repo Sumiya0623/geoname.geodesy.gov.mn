@@ -50,7 +50,7 @@ export default function SplashScreen({ sx, ...other }) {
             repeat: Infinity,
           }}
         >
-          <Logo single disabledLink sx={{ width: 64, height: 64 }} />
+          <Logo single disabledLink sx={{ width: 64, height: 64, alignItems: 'center', justifyContent: 'center', '& img': { height: 32 } }} />
         </m.div>
 
         <Box

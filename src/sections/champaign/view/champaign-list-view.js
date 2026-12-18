@@ -33,7 +33,7 @@ import { useGetChampaigns } from "src/api/champaign";
 const TABLE_HEAD = [
   { id: "", label: "Nº", width: 10 },
   { id: "name", label: "Гэрээт ажил" },
-  { id: "number", label: "Дугаар" },
+  { id: "dugaar", label: "Дугаар" },
   { id: "signed_date", label: "Огноо" },
   { id: "org", label: "Байгуулллага" },
   { id: "" },

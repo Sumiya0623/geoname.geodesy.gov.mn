@@ -35,7 +35,7 @@ export default function UserTableToolbar({ onReset, filters, canReset, onFilters
       <TextField
         fullWidth
         placeholder="Нэрээр..."
-        value={filters.first_name}
+        value={filters.first_name || ""}
         onChange={handleFilterFirstName}
         InputProps={{
           startAdornment: (
@@ -46,15 +46,17 @@ export default function UserTableToolbar({ onReset, filters, canReset, onFilters
         }}
       />
 
-      <Tooltip title="Шүүлт цэвэрлэх">
-        <IconButton onClick={onReset}>
-          <Badge color="error" variant="dot" invisible={!canReset}>
-            <Iconify icon="solar:restart-bold" />
-          </Badge>
-        </IconButton>
-      </Tooltip>
-
-      {action}
+      {/* Товчнууд нэг мөрөнд -- утсан дээр бүтэн өргөнөөр сунахгүй */}
+      <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-end">
+        <Tooltip title="Шүүлт цэвэрлэх">
+          <IconButton onClick={onReset}>
+            <Badge color="error" variant="dot" invisible={!canReset}>
+              <Iconify icon="solar:restart-bold" />
+            </Badge>
+          </IconButton>
+        </Tooltip>
+        {action}
+      </Stack>
     </Stack>
   );
 }

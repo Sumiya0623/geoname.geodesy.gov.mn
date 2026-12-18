@@ -145,7 +145,7 @@ export default function GisTabsView() {
 
   return (
     <Container maxWidth="xxl">
-      <Card sx={{ px: 2, mb: 2 }}>
+      <Card sx={{ px: { xs: 0.5, sm: 2 }, mb: 2 }}>
         <Tabs
           value={currentTab || TABS[0].value}
           onChange={handleChangeTab}

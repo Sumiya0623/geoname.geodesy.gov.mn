@@ -48,7 +48,7 @@ export default function GeoServerTableToolbar({
         <TextField
           fullWidth
           placeholder="Нэрээр..."
-          value={filters.name}
+          value={filters.name || ""}
           onChange={handleFilterName}
           InputProps={{
             startAdornment: (

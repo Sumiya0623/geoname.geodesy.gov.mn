@@ -33,7 +33,7 @@ export default function RequestTableToolbar({
     >
       <TextField
         fullWidth
-        value={filters.search}
+        value={filters.search || ""}
         onChange={handleSearch}
         placeholder="Нэр, тайлбараар хайх..."
         InputProps={{

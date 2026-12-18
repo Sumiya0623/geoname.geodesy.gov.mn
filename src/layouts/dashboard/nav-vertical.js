@@ -106,6 +106,7 @@ export default function NavVertical({ openNav, onCloseNav }) {
           ].map((item) => (
             <Button
               key={item.href}
+              component={RouterLink}
               href={item.href}
               size="small"
               startIcon={<Iconify icon={item.icon} width={16} />}
@@ -165,7 +166,9 @@ export default function NavVertical({ openNav, onCloseNav }) {
           onClose={onCloseNav}
           PaperProps={{
             sx: {
+              // Утсан дээр дэлгэцээс хальхгүй, хаах зай үлдэнэ
               width: NAV.W_VERTICAL,
+              maxWidth: "85vw",
             },
           }}
         >

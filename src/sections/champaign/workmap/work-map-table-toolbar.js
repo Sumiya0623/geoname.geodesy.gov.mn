@@ -36,7 +36,7 @@ export default function WorkMapTableToolbar({
     >
       <TextField
         fullWidth
-        value={filters.search}
+        value={filters.search || ""}
         onChange={handleSearch}
         placeholder="Зургийн нэр, сум, аймгаар хайх..."
         InputProps={{

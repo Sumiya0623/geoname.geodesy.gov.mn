@@ -46,7 +46,7 @@ import { useGetConstants, useGetMenus, useGetRole } from "src/api/constant";
 const TABLE_HEAD = [
   { id: "", label: "Nº", width: 10 },
   { id: "name", label: "Нэр" },
-  { id: "name", label: "Зөвшөөрсөн үйлдэл" },
+  { id: "", label: "Зөвшөөрсөн үйлдэл" },
   { id: "" },
 ];
 

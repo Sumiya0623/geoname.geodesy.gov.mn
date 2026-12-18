@@ -14,23 +14,26 @@ export function table(theme) {
       },
     },
     MuiTableRow: {
+      // Хүснэгтийн мөр дээгүүр хулгана гүйхэд тодорно
+      defaultProps: {
+        hover: true,
+      },
       styleOverrides: {
         root: {
-          [`& > .${tableCellClasses.root}`]: {
-            borderBottom: 'none',
+          // Толгойн мөр hover-т өртөхгүй
+          [`.MuiTableHead-root &.${tableRowClasses.hover}:hover`]: {
+            backgroundColor: 'transparent',
           },
-          backgroundImage: `linear-gradient(to right, ${theme.palette.divider} 50%, transparent 0)`,
-          backgroundSize: '6px 1px',
-          backgroundRepeat: 'repeat-x',
-          backgroundPosition: 'bottom',
           [`&.${tableRowClasses.selected}`]: {
-            backgroundColor: alpha(theme.palette.primary?.dark, 0.04),
+            backgroundColor: alpha(theme.palette.primary.dark, 0.04),
             '&:hover': {
-              backgroundColor: alpha(theme.palette.primary?.dark, 0.08),
+              backgroundColor: alpha(theme.palette.primary.dark, 0.08),
             },
           },
           '&:last-of-type': {
-            backgroundImage: 'none',
+            [`& .${tableCellClasses.root}`]: {
+              borderColor: 'transparent',
+            },
           },
         },
       },
@@ -38,7 +41,9 @@ export function table(theme) {
     MuiTableCell: {
       styleOverrides: {
         root: {
-          borderBottom: 'none',
+          borderBottomStyle: 'dashed',
+          // Бүх хүснэгтийн нүдний завсар ижил (dense эсэхээс үл хамаарна)
+          padding: theme.spacing(1, 2),
         },
         head: {
           fontSize: 14,

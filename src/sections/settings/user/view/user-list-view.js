@@ -33,7 +33,7 @@ import { useAuthContext } from "src/auth/hooks";
 
 const TABLE_HEAD = [
   { id: "", label: "Nº", width: 10 },
-  { id: "photo", label: "Хэрэглэгч" },
+  { id: "first_name", label: "Хэрэглэгч" },
   { id: "org", label: "Байгууллага" },
   { id: "phone", label: "Утас" },
   { id: "email", label: "Имэйл" },

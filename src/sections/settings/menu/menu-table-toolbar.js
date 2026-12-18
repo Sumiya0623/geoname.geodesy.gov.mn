@@ -41,7 +41,7 @@ export default function NetWorkTableToolbar({
       <TextField
         fullWidth
         placeholder="Нэрээр..."
-        value={filters.name}
+        value={filters.name || ""}
         onChange={handleFilterName}
         InputProps={{
           startAdornment: (
@@ -52,15 +52,17 @@ export default function NetWorkTableToolbar({
         }}
       />
 
-      <Tooltip title="Шүүлт цэвэрлэх">
-        <IconButton onClick={onReset}>
-          <Badge color="error" variant="dot" invisible={!canReset}>
-            <Iconify icon="solar:restart-bold" />
-          </Badge>
-        </IconButton>
-      </Tooltip>
-
-      {action}
+      {/* Товчнууд нэг мөрөнд -- утсан дээр бүтэн өргөнөөр сунахгүй */}
+      <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-end">
+        <Tooltip title="Шүүлт цэвэрлэх">
+          <IconButton onClick={onReset}>
+            <Badge color="error" variant="dot" invisible={!canReset}>
+              <Iconify icon="solar:restart-bold" />
+            </Badge>
+          </IconButton>
+        </Tooltip>
+        {action}
+      </Stack>
     </Stack>
   );
 }

@@ -7,7 +7,8 @@ export function tabs(theme) {
     MuiTabs: {
       styleOverrides: {
         indicator: {
-          backgroundColor: theme.palette.text.primary,
+          height: 3,
+          backgroundColor: theme.palette.primary.main,
         },
         scrollButtons: {
           width: 48,
@@ -25,9 +26,6 @@ export function tabs(theme) {
           fontWeight: theme.typography.fontWeightSemiBold,
           '&:not(:last-of-type)': {
             marginRight: theme.spacing(3),
-            [theme.breakpoints.up('sm')]: {
-              marginRight: theme.spacing(5),
-            },
           },
           [`&:not(.${tabClasses.selected})`]: {
             color: theme.palette.text.secondary,

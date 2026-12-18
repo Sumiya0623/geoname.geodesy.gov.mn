@@ -35,7 +35,7 @@ export default function ConstantTableToolbar({ onReset, filters, canReset, onFil
       <TextField
         fullWidth
         placeholder="Нэрээр..."
-        value={filters.name}
+        value={filters.name || ""}
         onChange={handleFilterField('name')}
         InputProps={{
           startAdornment: (
@@ -49,7 +49,7 @@ export default function ConstantTableToolbar({ onReset, filters, canReset, onFil
       <TextField
         fullWidth
         placeholder="Түлхүүр үгээр..."
-        value={filters.key}
+        value={filters.key || ""}
         onChange={handleFilterField('key')}
         InputProps={{
           startAdornment: (
@@ -60,15 +60,17 @@ export default function ConstantTableToolbar({ onReset, filters, canReset, onFil
         }}
       />
 
-      <Tooltip title="Шүүлт цэвэрлэх">
-        <IconButton onClick={onReset}>
-          <Badge color="error" variant="dot" invisible={!canReset}>
-            <Iconify icon="solar:restart-bold" />
-          </Badge>
-        </IconButton>
-      </Tooltip>
-
-      {action}
+      {/* Товчнууд нэг мөрөнд -- утсан дээр бүтэн өргөнөөр сунахгүй */}
+      <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-end">
+        <Tooltip title="Шүүлт цэвэрлэх">
+          <IconButton onClick={onReset}>
+            <Badge color="error" variant="dot" invisible={!canReset}>
+              <Iconify icon="solar:restart-bold" />
+            </Badge>
+          </IconButton>
+        </Tooltip>
+        {action}
+      </Stack>
     </Stack>
   );
 }
