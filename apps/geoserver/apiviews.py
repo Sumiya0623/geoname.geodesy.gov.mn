@@ -5,7 +5,7 @@ from requests.auth import HTTPBasicAuth
 from django.db import transaction, connection
 from django.db import transaction
 from rest_framework import viewsets
-from core.filters import GlobalFilter
+from core.filters import GlobalFilter, GlobalOrderingFilter
 from rest_framework.permissions import IsAuthenticated
 from core.mixin import PublicListMixin
 from rest_framework.response import Response
@@ -3741,10 +3741,10 @@ class BaseMapLayerViewSet(viewsets.ModelViewSet):
 	queryset = BaseMapLayer.objects.prefetch_related('roles').all()
 	serializer_class = BaseMapLayerSerializer
 	permission_classes = [IsAuthenticated]
-	filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
+	filter_backends = [DjangoFilterBackend, filters.SearchFilter, GlobalOrderingFilter]
 	filterset_fields = ['layer_type', 'source_type', 'is_enabled']
 	search_fields = ['key', 'label', 'gs_layer', 'workspace']
-	ordering_fields = ['layer_type', 'sort_order', 'label', 'id']
+	ordering_fields = ['layer_type', 'source_type', 'sort_order', 'label', 'id']
 	ordering = ['layer_type', 'sort_order', 'id']
 
 	@action(detail=False, methods=['post'], url_path='reorder')

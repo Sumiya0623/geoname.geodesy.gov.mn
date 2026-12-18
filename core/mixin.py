@@ -1,11 +1,11 @@
 from rest_framework.response import Response
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
-from .filters import GlobalFilter
+from .filters import GlobalFilter, GlobalOrderingFilter
 
 class PublicListMixin:
     def get_filter_backends(self):
-        return [DjangoFilterBackend, filters.OrderingFilter, filters.SearchFilter]
+        return [DjangoFilterBackend, GlobalOrderingFilter, filters.SearchFilter]
 
     def get_filterset_class(self):
         return GlobalFilter

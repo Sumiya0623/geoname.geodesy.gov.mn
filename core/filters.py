@@ -3,6 +3,73 @@ from django_filters import CharFilter, NumberFilter, DateFilter, BooleanFilter, 
 from django.db.models import Q, TextField
 from django.db.models.functions import Cast
 from django.core.exceptions import FieldDoesNotExist
+from rest_framework.filters import OrderingFilter
+
+
+def resolve_field(model, path):
+    """`a__b__c` замыг model дээр шалгаж эцсийн талбарыг буцаана (олдохгүй бол None).
+    Олон-олон / урвуу холбоосоор дамжвал мөр давхардах тул many=True-г тэмдэглэнэ."""
+    field, many = None, False
+    for part in path.split('__'):
+        if model is None:
+            return None, many
+        try:
+            field = model._meta.get_field(part)
+        except FieldDoesNotExist:
+            return None, many
+        if field.many_to_many or field.one_to_many:
+            many = True
+        model = field.related_model if field.is_relation else None
+    return field, many
+
+
+def has_path(model, path):
+    return resolve_field(model, path)[0] is not None
+
+
+def queryset_has_path(queryset, path):
+    """model-ийн талбар эсвэл queryset дээр annotate-лагдсан нэр мөн эсэх."""
+    annotations = getattr(queryset.query, 'annotations', {}) or {}
+    return path.split('__')[0] in annotations or has_path(queryset.model, path)
+
+
+SENSITIVE = ('password', 'token', 'secret')
+
+
+class GlobalOrderingFilter(OrderingFilter):
+    """Хүснэгтийн баганаар эрэмбэлэх (nextgis.mn-тэй ижил).
+    - ordering_fields-д байхгүй ч model дээр шууд (давхардалгүй) замтай баганыг зөвшөөрнө;
+    - FK багана (user, org, type ...) id-аар биш нэрээр нь эрэмбэлэгдэнэ."""
+    def readable(self, model, term):
+        field, _ = resolve_field(model, term)
+        if field is not None and (field.many_to_one or field.one_to_one) and field.related_model:
+            rel = field.related_model
+            for name in ('first_name', 'name', 'unit', 'label', 'title'):
+                if has_path(rel, name):
+                    return f'{term}__{name}'
+        return term
+
+    def remove_invalid_fields(self, queryset, fields, view, request):
+        valid = {item[0] for item in self.get_valid_fields(queryset, view, {'request': request})}
+        annotations = set(getattr(queryset.query, 'annotations', {}) or {})
+        model = queryset.model
+        result = []
+        for term in fields:
+            desc = term.startswith('-')
+            name = term.lstrip('-')
+            if not name or any(x in name.lower() for x in SENSITIVE):
+                continue
+            if name in annotations:
+                result.append(term)
+                continue
+            field, many = resolve_field(model, name)
+            if name in valid or (field is not None and not many and not field.many_to_many):
+                if field is not None:
+                    name = self.readable(model, name)
+                elif name not in valid:
+                    continue
+                result.append(('-' if desc else '') + name)
+        return result
 class OrCharFilter(CharFilter):
     def __init__(self, *args, **kwargs):
         fields = kwargs.pop('field_name')
@@ -31,6 +98,8 @@ class OrCharFilter(CharFilter):
                 qs = qs.annotate(**{alias: Cast(f, TextField())})
         q = Q()
         for f in self.field_names:
+            if not queryset_has_path(qs, f):
+                continue
             alias = f'__{f}_as_text'
             if alias in qs.query.annotations:
                 q |= Q(**{f'{alias}__{lookup}': value})
@@ -55,6 +124,8 @@ class MultiFieldInFilter(BaseInFilter, CharFilter):
             return qs
         q = Q()
         for f in self.field_names:
+            if not queryset_has_path(qs, f):
+                continue
             if f.endswith('__id'):
                 try:
                     id_vals = [int(v) for v in vals]
@@ -80,11 +151,37 @@ class GlobalBooleanFilter(BooleanFilter):
 class CommaSeparatedIntegerFilter(BaseInFilter, CharFilter):
     pass
 class GlobalFilter(FilterSet):
+    """Бүх хүснэгтэд нийтлэг шүүлтүүр. Model дээр байхгүй талбарын шүүлтүүрийг
+    500 алдаа өгөхийн оронд алгасна (nextgis.mn-тэй ижил)."""
+    def filter_queryset(self, queryset):
+        for name, value in self.form.cleaned_data.items():
+            f = self.filters[name]
+            if (not f.method and f.field_name and not getattr(f, 'field_names', None)
+                    and not queryset_has_path(queryset, f.field_name)):
+                continue
+            queryset = f.filter(queryset, value)
+        return queryset
+
+    def filter_user(self, queryset, name, value):
+        if value in (None, ''):
+            return queryset
+        if str(value).strip().isdigit():
+            return queryset.filter(user=int(value)) if has_path(queryset.model, 'user') else queryset
+        q = Q()
+        for f in ('first_name', 'last_name', 'register'):
+            if has_path(queryset.model, f'user__{f}'):
+                q |= Q(**{f'user__{f}__icontains': value})
+        return queryset.filter(q) if q else queryset
+
         # Profile Fields
-    user = GlobalCharFilter(field_name='user__first_name')
+    # Хэрэглэгч: тоо бол FK id-аар, текст бол овог, нэр, регистрээр (nextgis.mn-тэй ижил)
+    user = CharFilter(method='filter_user')
     user_id = GlobalNumberFilter(field_name='user')  # бүртгэсэн хэрэглэгчийн FK id-аар шүүх
 
-    user__first_name = GlobalCharFilter(field_name='user__first_name')
+    user__first_name = OrCharFilter(
+        field_name=('user__first_name', 'user__last_name', 'user__register'),
+        lookup_expr='icontains',
+    )
     name_or_register =  OrCharFilter(
         field_name=('user__first_name', 'user__register'),
         lookup_expr='icontains',
@@ -194,7 +291,11 @@ class GlobalFilter(FilterSet):
     datetime=GlobalDateFilter(field_name='datetime')
 
 
-    first_name = GlobalCharFilter()
+    # Нэрээр хайхад овог, нэр, регистрээр (model-д байхгүй замыг алгасна)
+    first_name = OrCharFilter(
+        field_name=('first_name', 'last_name', 'register'),
+        lookup_expr='icontains',
+    )
     last_name = GlobalCharFilter()
     email = GlobalCharFilter()
     code = GlobalCharFilter()
