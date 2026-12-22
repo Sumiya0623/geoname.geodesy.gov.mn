@@ -224,6 +224,8 @@ export const endpoints = {
       `/api/n/ml-namerev/stats/?tag=${encodeURIComponent(tag)}`,
     nameRevBatch: `/api/n/ml-namerev/batch/`,
     nameRevTags: `/api/n/ml-namerev/tags/`,
+    borderSums: `/api/n/ml-border/sums/`,
+    borderStats: `/api/n/ml-border/stats/`,
     nameRevInbox: `/api/n/ml-namerev/inbox/`,
     nameRevNext: `/api/n/ml-namerev/next/`,
     nameRevLake: (x, y) => `/api/n/ml-namerev/lake/?x=${x}&y=${y}`,

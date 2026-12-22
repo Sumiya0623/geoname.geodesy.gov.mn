@@ -2836,6 +2836,9 @@ function Map2() {
   const mlDrawRef = useRef(null);
   mlDrawRef.current = mlDraw;
   const mlLayersRef = useRef(null);
+  const [borderInfo, setBorderInfo] = useState(null); // Хилийн цэсийн цэг дээр дарсан таамаг
+  const mlBorderRef = useRef(false);
+  mlBorderRef.current = !!mlState?.border;
   useEffect(() => {
     const map = mapObjRef.current;
     if (!map || !mapReady || !mlState) return undefined;
@@ -2858,6 +2861,7 @@ function Map2() {
       texts: mk("geoname:nameqc_text", 721),
       confirmed: mk("geoname:nameqc_place", 722, 0.55),
       places: mk("geoname:nameqc_place", 723),
+      border: mk("geoname:nameqc_border", 724), // Хилийн цэс (nameqc_border, 2026-12-22)
     };
     Object.values(L).forEach((l) => map.addLayer(l));
     mlLayersRef.current = L;
@@ -2897,6 +2901,21 @@ function Map2() {
           return false;
         }
       };
+      if (mlBorderRef.current) {
+        if (!L.border.getVisible()) return;
+        const url = L.border.getSource().getFeatureInfoUrl(evt.coordinate, res, "EPSG:3857", {
+          INFO_FORMAT: "application/json",
+          FEATURE_COUNT: 1,
+          BUFFER: 8,
+        });
+        try {
+          const ft = url ? (await (await fetch(url)).json())?.features?.[0] : null;
+          setBorderInfo(ft ? ft.properties || null : null);
+        } catch (e) {
+          setBorderInfo(null);
+        }
+        return;
+      }
       if (!(await tryL(L.places, "place"))) await tryL(L.texts, "text");
     };
     map.on("singleclick", onClick);
@@ -2905,6 +2924,7 @@ function Map2() {
       Object.values(L).forEach((l) => map.removeLayer(l));
       mlLayersRef.current = null;
       setMlEdit(null);
+      setBorderInfo(null);
     };
   }, [mapReady, !!mlState]); // eslint-disable-line react-hooks/exhaustive-deps
   // байрлал засах: засах цонх нээлттэй үед нэрийн цэг дээр шар цагираг — чирж зөв тэмдэг рүү (хадгалахад pos-оор очно)
@@ -2997,7 +3017,11 @@ function Map2() {
     const L = mlLayersRef.current;
     if (!L || !mlState) return;
     const t = mlState.tags || [];
-    const cql = t.length ? `tag IN (${t.map((x) => `'${x}'`).join(",")})` : "1=0";
+    const all = t.length ? `tag IN (${t.map((x) => `'${x}'`).join(",")})` : "1=0";
+    // Хилийн цэс горимд зөвхөн nameqc_border; бусад горимд хилийн давхарга хоосон
+    const cql = mlState.border ? "1=0" : all;
+    L.border.getSource().updateParams({ CQL_FILTER: mlState.border ? all : "1=0" });
+    if (!mlState.border) setBorderInfo(null);
     L.syms.getSource().updateParams({ CQL_FILTER: cql });
     L.lakes.getSource().updateParams({ CQL_FILTER: cql });
     L.texts.getSource().updateParams({ CQL_FILTER: cql });
@@ -5059,6 +5083,46 @@ function Map2() {
             тоо (эсвэл хүсэлтийн товч мэдээлэл) */}
         {tabInfo && (
           <TabInfoCard info={tabInfo} onClose={() => setTabInfo(null)} />
+        )}
+        {borderInfo && (
+          <Paper
+            elevation={6}
+            sx={{ position: "absolute", left: 470, bottom: 24, zIndex: 5, p: 1.5, width: 360, maxWidth: "calc(100% - 490px)" }}
+          >
+            <Stack direction="row" alignItems="flex-start" spacing={1}>
+              <Box sx={{ flex: 1, minWidth: 0 }}>
+                <Typography variant="overline" color="text.secondary">
+                  Хилийн цэс · {borderInfo.aimag} · {borderInfo.sum} · №{borderInfo.no}
+                </Typography>
+                <Typography variant="body2" sx={{ mb: 0.75 }}>
+                  {borderInfo.text || "—"}
+                </Typography>
+                <Typography variant="subtitle2">
+                  {borderInfo.pred_name ? `Таамаг: ${borderInfo.pred_name}` : "Таамаг: —"}
+                  {borderInfo.type_name ? ` (${borderInfo.type_name})` : ""}
+                </Typography>
+                <Typography variant="caption" color="text.secondary" component="div">
+                  {{
+                    ok: "Тодруулалтын санд байршилтай, ≤ 3 км",
+                    ml: "Машин сургалтын таамагтай таарсан",
+                    newloc: "Батлагдсан нэр — тодруулалтын санд байршилгүй (шинэ байршил)",
+                    far: "Нэр таарсан ч тодруулалтын сан дахь байршил хол",
+                    nomatch: "Батлагдсан жагсаалтаас олдоогүй нэр",
+                    noname: "Нэргүй цэг (тоот, тайлбар)",
+                  }[borderInfo.status] || borderInfo.status}
+                  {borderInfo.rc_dist != null ? ` · зай ${Math.round(borderInfo.rc_dist)} м` : ""}
+                </Typography>
+                {borderInfo.near_name && (
+                  <Typography variant="caption" color="text.secondary" component="div">
+                    Ойрын нэр (тодруулалтын сан): {borderInfo.near_name}, {Math.round(borderInfo.near_dist)} м
+                  </Typography>
+                )}
+              </Box>
+              <IconButton size="small" onClick={() => setBorderInfo(null)}>
+                <CloseIcon fontSize="small" />
+              </IconButton>
+            </Stack>
+          </Paper>
         )}
         {mlEdit && (
           <NameEditPanel
