@@ -1111,3 +1111,31 @@ class MlRawTextViewSet(_MissingTable):
                                    LEFT JOIN core_adminunit a ON a.id = s.parent_id
                                   WHERE r.tag = %s
                                   GROUP BY 1, 2, 3, 4, 5 ORDER BY 3, 2, 5""", [(request.query_params.get('tag') or RAW_DISPLAY_TAG).strip()]))
+
+
+class MlBorderViewSet(_MissingTable):
+    """Хилийн цэсийн цэгүүдийн (Hil_LB.xls) нэрийн таамаг — nameqc_border (`python -m nameqc.border`, 2026-12-22).
+    Тодруулалт → Машин → «Хилийн цэс» таб. Газрын зураг дээр geoname:nameqc_border WMS (CQL tag IN …).
+
+      GET /api/n/ml-border/sums/   → сум бүр: tag (hb<unit_id>), aimag, unit, todo (= цэгийн тоо), төлвөөр тоо, төв
+      GET /api/n/ml-border/stats/  → нийт төлвөөр тоо
+    """
+    permission_classes = [IsAuthenticated]
+
+    def list(self, request):
+        return self.sums(request)
+
+    @action(detail=False, methods=['get'])
+    def sums(self, request):
+        return Response(_rows("""
+            SELECT b.tag, 'border' AS project, max(b.aimag) AS aimag, max(b.sum) AS unit, count(*) AS todo,
+                   count(*) FILTER (WHERE b.status = 'ok') AS ok, count(*) FILTER (WHERE b.status = 'ml') AS ml,
+                   count(*) FILTER (WHERE b.status = 'newloc') AS newloc, count(*) FILTER (WHERE b.status = 'far') AS far,
+                   count(*) FILTER (WHERE b.status = 'nomatch') AS nomatch, count(*) FILTER (WHERE b.status = 'noname') AS noname,
+                   ST_X(ST_Centroid(ST_Collect(b.geom))) AS lon, ST_Y(ST_Centroid(ST_Collect(b.geom))) AS lat
+              FROM nameqc_border b GROUP BY b.tag ORDER BY max(b.aimag), max(b.sum)""", []))
+
+    @action(detail=False, methods=['get'])
+    def stats(self, request):
+        return Response({r['status']: r['n'] for r in _rows(
+            "SELECT status, count(*) AS n FROM nameqc_border GROUP BY status", [])})

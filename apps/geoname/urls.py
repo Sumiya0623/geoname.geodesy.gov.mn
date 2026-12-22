@@ -10,7 +10,7 @@ from .apiviews import (
 )
 from .namestat import NameStatViewSet
 from .mlapi import (MlDetectionViewSet, MlTaskViewSet, MlReviewViewSet, MlSymCenterViewSet, MlPlaceViewSet,
-                    MlNameReviewViewSet, MlRawTextViewSet)
+                    MlNameReviewViewSet, MlRawTextViewSet, MlBorderViewSet)
 
 
 router = DefaultRouter()
@@ -31,6 +31,7 @@ router.register('ml-symcenter', MlSymCenterViewSet, basename='ml-symcenter')
 router.register('ml-place', MlPlaceViewSet, basename='ml-place')
 router.register('ml-namerev', MlNameReviewViewSet, basename='ml-namerev')
 router.register('ml-rawtext', MlRawTextViewSet, basename='ml-rawtext')
+router.register('ml-border', MlBorderViewSet, basename='ml-border')
 
 
 urlpatterns = []
