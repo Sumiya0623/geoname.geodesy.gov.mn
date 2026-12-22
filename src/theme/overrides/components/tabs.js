@@ -11,7 +11,10 @@ export function tabs(theme) {
           backgroundColor: theme.palette.primary.main,
         },
         scrollButtons: {
-          width: 48,
+          width: 32,
+          flexShrink: 0,
+          // Идэвхгүй (харагдахгүй) сум зай эзлэхгүй — табууд захаасаа эхэлнэ
+          '&.Mui-disabled': { width: 0 },
           borderRadius: '50%',
         },
       },
