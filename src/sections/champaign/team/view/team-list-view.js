@@ -507,7 +507,7 @@ export default function TeamListView({ projectId, stepName, onCount }) {
                           variant="outlined"
                           onClick={() => setFormUnit(null)}
                         >
-                          Болих
+                          Буцах
                         </Button>
                         <Button
                           variant="contained"

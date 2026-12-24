@@ -315,7 +315,7 @@ export default function GeonameAddDialog({
   const actions = kind !== "request" && (
     <>
       <Button color="inherit" onClick={onClose}>
-        Болих
+        Буцах
       </Button>
       <LoadingButton
         variant="contained"

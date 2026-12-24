@@ -2441,10 +2441,10 @@ function Map2() {
   // Байрлал засах (QGIS маягаар) — дамжуулсан GeoJSON геометрийг (EPSG:4326,
   // geoname detail‑ийн `geom`) засах давхаргад оруулж, Modify+Snap‑аар vertex/цэг
   // зөөдөг болгоно. "Хадгалах" (editCommit) → засагдсан GeoJSON (4326),
-  // ESC/Болих (editCancel) → null.
+  // ESC/Буцах (editCancel) → null.
   // inputGeom: аль хэдийн client дээр (backend/WFS‑ээс) ачаалагдсан геометр —
   // OL Geometry (map projection 3857) ЭСВЭЛ GeoJSON geometry (EPSG:4326). Дахин
-  // татахгүй. Modify+Snap‑аар засаад, "Хадгалах" → GeoJSON (4326), ESC/Болих → null.
+  // татахгүй. Modify+Snap‑аар засаад, "Хадгалах" → GeoJSON (4326), ESC/Буцах → null.
   const startEditGeom = useCallback((inputGeom) => {
     return new Promise((resolve) => {
       const map = mapObjRef.current;
@@ -4741,7 +4741,7 @@ function Map2() {
         }}
       >
         {/* Байрлал засах — газрын зураг дээрх floating toolbar (popup хаагдсан ч
-            харагдана). Хадгалах/Болих нь mapDraw‑ийн commit/cancel‑г дуудна. */}
+            харагдана). Хадгалах/Буцах нь mapDraw‑ийн commit/cancel‑г дуудна. */}
         {geomEditing && (
           <Box
             sx={{
@@ -4774,7 +4774,7 @@ function Map2() {
               color="inherit"
               onClick={() => cancelMapEdit()}
             >
-              Болих (ESC)
+              Буцах (ESC)
             </Button>
           </Box>
         )}
@@ -4997,7 +4997,7 @@ function Map2() {
           </DialogContent>
           <DialogActions>
             <Button color="inherit" onClick={() => setLegalDelRow(null)}>
-              Болих
+              Буцах
             </Button>
             <Button
               variant="contained"

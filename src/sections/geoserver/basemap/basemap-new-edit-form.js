@@ -279,7 +279,7 @@ export default function BaseMapNewEditForm({
 
         <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1 }}>
           <LoadingButton color="inherit" onClick={onCloseForm}>
-            Болих
+            Буцах
           </LoadingButton>
           <LoadingButton
             variant="contained"

@@ -410,7 +410,7 @@ export default function MapAddRequest({ status, onClose, onCreated }) {
                   Үргэлжлүүлэх
                 </Button>
                 <Button size="small" color="inherit" onClick={onClose}>
-                  Болих
+                  Буцах
                 </Button>
               </Stack>
               {!leaf && (

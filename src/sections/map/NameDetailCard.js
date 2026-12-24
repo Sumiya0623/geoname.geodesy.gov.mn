@@ -279,7 +279,7 @@ export default function NameDetailCard({
     setEditingGeom(true);
     const geojson = await requestMapEditGeom(geom);
     setEditingGeom(false);
-    if (!geojson) return; // Болих/ESC
+    if (!geojson) return; // Буцах/ESC
     try {
       // recount_view геометр = COALESCE(recount.loc, geoname.geoloc). Тиймээс
       // recount дээр байгаа бол recount.loc‑г засна (тэгж байж цэг хөдөлнө);
@@ -1095,7 +1095,7 @@ export default function NameDetailCard({
                                       <Button
                                         onClick={() => setBorderOff(false)}
                                       >
-                                        Болих
+                                        Буцах
                                       </Button>
                                     </Stack>
                                   </Box>
@@ -1226,7 +1226,7 @@ export default function NameDetailCard({
                       color="inherit"
                       onClick={() => cancelMapEdit()}
                     >
-                      Болих
+                      Буцах
                     </Button>
                   </Stack>
                 </Box>
@@ -1332,7 +1332,7 @@ export default function NameDetailCard({
         </DialogContent>
         <DialogActions>
           <Button color="inherit" onClick={() => setPhotoDlg(false)}>
-            Болих
+            Буцах
           </Button>
           <Button
             variant="contained"
@@ -1373,7 +1373,7 @@ export default function NameDetailCard({
         </DialogContent>
         <DialogActions>
           <Button color="inherit" onClick={() => setDraftDlg(null)}>
-            Болих
+            Буцах
           </Button>
           <Button
             variant="contained"

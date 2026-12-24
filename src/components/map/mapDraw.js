@@ -31,7 +31,7 @@ export function getMapExtent() {
 // ── Байрлал (геометр) засах гүүр ──
 // Map2 нь startEditGeom‑оо бүртгэнэ; popup (NameDetailCard) нь
 // requestMapEditGeom(geonameId) дуудаж, QGIS маягаар vertex/цэг засаад,
-// "Хадгалах" (commitMapEdit) эсвэл "Болих"/ESC (cancelMapEdit) хийнэ.
+// "Хадгалах" (commitMapEdit) эсвэл "Буцах"/ESC (cancelMapEdit) хийнэ.
 // Promise нь засагдсан геометрийг (GeoJSON, EPSG:4326) эсвэл null (болих) буцаана.
 let _editGeomFn = null;
 export function registerMapEditGeom(fn) {

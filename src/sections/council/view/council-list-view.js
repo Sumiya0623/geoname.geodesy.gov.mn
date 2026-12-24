@@ -169,7 +169,7 @@ function LegalDocPicker({
           }
           onClick={() => setCreating((v) => !v)}
         >
-          {creating ? "Болих" : "Сонголтод байхгүй — шинээр бүртгэх"}
+          {creating ? "Буцах" : "Сонголтод байхгүй — шинээр бүртгэх"}
         </Button>
       </Stack>
 
@@ -806,7 +806,7 @@ export default function CouncilListView() {
           color="inherit"
           onClick={councilForm.onFalse}
         >
-          Болих
+          Буцах
         </Button>
         <Button variant="contained" color="primary" onClick={saveCouncil}>
           Хадгалах
@@ -1183,7 +1183,7 @@ export default function CouncilListView() {
         </DialogContent>
         <DialogActions>
           <Button color="inherit" onClick={() => setDelMember(null)}>
-            Болих
+            Буцах
           </Button>
           <Button variant="contained" color="error" onClick={deleteMember}>
             Устгах
@@ -1265,7 +1265,7 @@ export default function CouncilListView() {
         )}
         <DialogActions>
           <Button color="inherit" onClick={() => setMDlg(null)}>
-            Болих
+            Буцах
           </Button>
           <Button variant="contained" onClick={saveMember}>
             Нэмэх
@@ -1307,7 +1307,7 @@ export default function CouncilListView() {
         )}
         <DialogActions>
           <Button color="inherit" onClick={() => setRDlg(null)}>
-            Болих
+            Буцах
           </Button>
           <Button variant="contained" color="warning" onClick={releaseMember}>
             Чөлөөлөх

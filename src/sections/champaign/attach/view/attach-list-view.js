@@ -293,7 +293,7 @@ export default function AttachListView({ projectId = "", onCount }) {
             onClick={addPanel.onToggle}
             sx={{ flexShrink: 0, whiteSpace: "nowrap" }}
           >
-            {addPanel.value ? "Болих" : "Нэмэх"}
+            {addPanel.value ? "Буцах" : "Нэмэх"}
           </Button>
         )}
       </Stack>

@@ -718,7 +718,7 @@ export default function RecountListView({
         </DialogContent>
         <DialogActions>
           <Button color="inherit" onClick={() => setEditDlg(null)}>
-            Болих
+            Буцах
           </Button>
           <Button variant="contained" color="primary" onClick={handleEditSave}>
             Хадгалах
@@ -748,7 +748,7 @@ export default function RecountListView({
         </DialogContent>
         <DialogActions>
           <Button color="inherit" onClick={() => setDlg(null)}>
-            Болих
+            Буцах
           </Button>
           <Button
             variant="contained"

@@ -191,7 +191,7 @@ export default function WorkspaceCreateViewForm({
 
       <DialogActions>
         <Button color="inherit" onClick={onClose}>
-          Болих
+          Буцах
         </Button>
         <LoadingButton
           variant="contained"

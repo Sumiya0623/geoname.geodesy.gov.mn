@@ -239,7 +239,7 @@ export default function RecountEditDialog({ open, row, onClose, onSaved }) {
       </DialogContent>
       <DialogActions>
         <Button color="inherit" onClick={onClose}>
-          Болих
+          Буцах
         </Button>
         <LoadingButton
           variant="contained"

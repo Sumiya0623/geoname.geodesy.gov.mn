@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 
-import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
@@ -17,10 +16,6 @@ export default function ConfirmDialog({ title, content, action, open, onClose, .
 
       <DialogActions>
         {action}
-
-        <Button variant="outlined" color="inherit" onClick={onClose}>
-          Хаах
-        </Button>
       </DialogActions>
     </Dialog>
   );
