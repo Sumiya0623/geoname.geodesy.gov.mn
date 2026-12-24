@@ -187,18 +187,22 @@ function GeoserverDialog({
     (e) => {
       e.preventDefault();
       widthDragRef.current = { x: e.clientX, w: panelW };
+      document.body.style.cursor = "col-resize";
+      document.body.style.userSelect = "none";
       const onMove = (ev) => {
         const d = widthDragRef.current;
         if (!d) return;
         setPanelW(
           Math.min(
-            Math.max(300, d.w + (ev.clientX - d.x)),
+            Math.max(320, d.w + (ev.clientX - d.x)),
             window.innerWidth - 320,
           ),
         );
       };
       const onUp = () => {
         widthDragRef.current = null;
+        document.body.style.cursor = "";
+        document.body.style.userSelect = "";
         window.removeEventListener("mousemove", onMove);
         window.removeEventListener("mouseup", onUp);
       };
@@ -469,7 +473,7 @@ function GeoserverDialog({
                 width: 6,
                 cursor: "col-resize",
                 zIndex: 5,
-                "&:hover": { bgcolor: "primary.light" },
+                "&:hover": { bgcolor: "primary.main", opacity: 0.4 },
               }}
             />
           )}
